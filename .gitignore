@@ -39,9 +39,8 @@ service-account.json
 .DS_Store
 Thumbs.db
 
-# Ignore Sisyphus evidence
-.sisyphus/evidence/
-.sisyphus/notepads/
+# Ignore Sisyphus internal scaffolding
+.sisyphus/
 
 # Ignore logs
 *.log
