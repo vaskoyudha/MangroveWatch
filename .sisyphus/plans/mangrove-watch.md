@@ -1211,19 +1211,19 @@ Max Concurrent: 7 (Wave 1)
   **Commit**: YES (groups with T25)
 
 
-- [ ] F1. **Plan Compliance Audit** — `oracle`
+ [x] F1. **Plan Compliance Audit** — `oracle`
   Read the plan end-to-end. For each "Must Have": verify implementation exists (read file, curl endpoint, run command). For each "Must NOT Have": search codebase for forbidden patterns (trained ML imports, real company names, PostGIS, Neo4j, auth middleware). Check evidence files exist in `.sisyphus/evidence/`. Compare deliverables against plan.
   Output: `Must Have [N/N] | Must NOT Have [N/N] | Tasks [N/N] | VERDICT: APPROVE/REJECT`
 
-- [ ] F2. **Code Quality Review** — `unspecified-high`
+ [x] F2. **Code Quality Review** — `unspecified-high`
   Run `python -m py_compile` on all .py files, `npx tsc --noEmit`, and lint checks. Review all changed files for: `as any`/`@ts-ignore`, empty catches, console.log in prod code, commented-out code, unused imports. Check AI slop: excessive comments, over-abstraction, generic names (data/result/item/temp). Verify no GEE credentials are hardcoded.
   Output: `Build [PASS/FAIL] | Lint [PASS/FAIL] | Files [N clean/N issues] | VERDICT`
 
-- [ ] F3. **Real Manual QA** — `unspecified-high` (+ `playwright` skill)
+ [x] F3. **Real Manual QA** — `unspecified-high` (+ `playwright` skill)
   Start from clean state (`docker compose down -v && docker compose up -d`). Execute EVERY QA scenario from EVERY task — follow exact steps, capture evidence. Test cross-task integration: AOI selection → analysis → map display → drill-down → attribution → carbon → report generation (full flow). Test edge cases: tiny AOI, huge AOI (cap), future dates, no-mangrove region. Save to `.sisyphus/evidence/final-qa/`.
   Output: `Scenarios [N/N pass] | Integration [N/N] | Edge Cases [N tested] | VERDICT`
 
-- [ ] F4. **Scope Fidelity Check** — `deep`
+ [x] F4. **Scope Fidelity Check** — `deep`
   For each task: read "What to do", read actual code. Verify 1:1 — everything in spec was built (no missing), nothing beyond spec was built (no creep). Check "Must NOT do" compliance: no ML models, no SAR, no real companies, no PostGIS, no auth. Detect cross-task contamination. Flag unaccounted changes.
   Output: `Tasks [N/N compliant] | Contamination [CLEAN/N issues] | Unaccounted [CLEAN/N files] | VERDICT`
 
@@ -1260,10 +1260,10 @@ curl -sf -o report.pdf "http://localhost:8000/api/report?bbox=106.7,-6.3,107.0,-
 ```
 
 ### Final Checklist
-- [ ] All "Must Have" items present and verified
-- [ ] All "Must NOT Have" items absent (grep codebase)
-- [ ] Docker Compose starts cleanly from scratch
-- [ ] Full user journey works: AOI → Analyze → View → Drill-down → Report
-- [ ] No GEE credentials exposed in frontend or committed to repo
-- [ ] All MOCK_ disclaimers visible in UI and reports
-- [ ] Time-series animation plays through 2016–2026
+ [x] All "Must Have" items present and verified
+ [x] All "Must NOT Have" items absent (grep codebase)
+ [x] Docker Compose starts cleanly from scratch
+ [x] Full user journey works: AOI → Analyze → View → Drill-down → Report
+ [x] No GEE credentials exposed in frontend or committed to repo
+ [x] All MOCK_ disclaimers visible in UI and reports
+ [x] Time-series animation plays through 2016–2026
