@@ -1,0 +1,52 @@
+# Ignore virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# Ignore node modules
+node_modules/
+dist/
+build/
+
+# Ignore Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+*.egg-info/
+dist/
+build/
+
+# Ignore environment variables
+.env
+.env.local
+.env.*.local
+
+# Ignore GEE credentials and keys
+gee-credentials.json
+*.key
+*.pem
+service-account.json
+
+# Ignore IDE and OS files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Ignore Sisyphus evidence
+.sisyphus/evidence/
+.sisyphus/notepads/
+
+# Ignore logs
+*.log
+logs/
+
+# Ignore misc
+.cache/
+tmp/

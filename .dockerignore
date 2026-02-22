@@ -1,0 +1,12 @@
+node_modules
+__pycache__
+*.pyc
+.venv
+venv
+.env
+gee-credentials.json
+*.key
+*.pem
+.git
+.sisyphus
+dist

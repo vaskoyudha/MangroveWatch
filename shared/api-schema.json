@@ -1,0 +1,197 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "MangroveWatch API",
+    "version": "0.1.0"
+  },
+  "paths": {
+    "/health": {
+      "get": {
+        "summary": "Health check",
+        "operationId": "health",
+        "tags": ["health"],
+        "responses": {
+          "200": {
+            "description": "API is healthy"
+          }
+        }
+      }
+    },
+    "/api/change": {
+      "get": {
+        "summary": "Get change detection results",
+        "operationId": "getChange",
+        "tags": ["change"],
+        "parameters": [
+          {
+            "name": "bbox",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "west": {"type": "number"},
+                "south": {"type": "number"},
+                "east": {"type": "number"},
+                "north": {"type": "number"}
+              }
+            }
+          },
+          {
+            "name": "start",
+            "in": "query",
+            "required": true,
+            "schema": {"type": "string", "format": "date"}
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "required": true,
+            "schema": {"type": "string", "format": "date"}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Change detection results"
+          }
+        }
+      }
+    },
+    "/api/change/{job_id}": {
+      "get": {
+        "summary": "Poll change detection job",
+        "operationId": "pollChange",
+        "tags": ["change"],
+        "parameters": [
+          {
+            "name": "job_id",
+            "in": "path",
+            "required": true,
+            "schema": {"type": "string"}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Job status and result"
+          }
+        }
+      }
+    },
+    "/api/attribution": {
+      "get": {
+        "summary": "Get spatial attribution",
+        "operationId": "getAttribution",
+        "tags": ["attribution"],
+        "parameters": [
+          {
+            "name": "bbox",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "west": {"type": "number"},
+                "south": {"type": "number"},
+                "east": {"type": "number"},
+                "north": {"type": "number"}
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Attribution results"
+          }
+        }
+      }
+    },
+    "/api/carbon": {
+      "get": {
+        "summary": "Calculate carbon loss",
+        "operationId": "getCarbon",
+        "tags": ["carbon"],
+        "parameters": [
+          {
+            "name": "loss_ha",
+            "in": "query",
+            "required": true,
+            "schema": {"type": "number"}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Carbon estimate"
+          }
+        }
+      }
+    },
+    "/api/timeseries": {
+      "get": {
+        "summary": "Get time series data",
+        "operationId": "getTimeSeries",
+        "tags": ["timeseries"],
+        "parameters": [
+          {
+            "name": "bbox",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "west": {"type": "number"},
+                "south": {"type": "number"},
+                "east": {"type": "number"},
+                "north": {"type": "number"}
+              }
+            }
+          },
+          {
+            "name": "start",
+            "in": "query",
+            "required": true,
+            "schema": {"type": "string", "format": "date"}
+          },
+          {
+            "name": "end",
+            "in": "query",
+            "required": true,
+            "schema": {"type": "string", "format": "date"}
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Time series data points"
+          }
+        }
+      }
+    },
+    "/api/report": {
+      "get": {
+        "summary": "Generate report",
+        "operationId": "getReport",
+        "tags": ["report"],
+        "parameters": [
+          {
+            "name": "bbox",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "object",
+              "properties": {
+                "west": {"type": "number"},
+                "south": {"type": "number"},
+                "east": {"type": "number"},
+                "north": {"type": "number"}
+              }
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Generated report"
+          }
+        }
+      }
+    }
+  }
+}

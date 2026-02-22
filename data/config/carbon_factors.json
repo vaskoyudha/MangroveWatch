@@ -1,0 +1,7 @@
+{
+  "tco2_per_ha": 1000,
+  "source": "CIFOR/Murdiyarso et al.",
+  "methodology": "IPCC Wetlands Supplement Tier 1",
+  "notes": "Average mangrove carbon stock for Indonesia including soil organic carbon (70-90% of total). Range: 500-1500 tCO2/ha depending on species and location.",
+  "reference": "Murdiyarso et al. (2015) The potential of Indonesian mangrove forests for global climate change mitigation. Nature Climate Change."
+}
