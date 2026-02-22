@@ -29,9 +29,9 @@ const LAYER_LABELS: Record<keyof LayerVisibility, string> = {
 };
 
 const LAYER_COLORS: Record<keyof LayerVisibility, string> = {
-  mangroveBaseline: '#22c55e',
-  concessions: '#f97316',
-  indonesiaBoundary: '#374151',
+  mangroveBaseline: 'var(--accent-primary)',
+  concessions: 'var(--accent-carbon)',
+  indonesiaBoundary: 'var(--text-muted)',
 };
 
 export default function Sidebar({
@@ -76,14 +76,14 @@ export default function Sidebar({
       style={{
         width: isCollapsed ? '40px' : '320px',
         height: '100%',
-        backgroundColor: '#ffffff',
-        borderRight: '1px solid #e5e7eb',
+        backgroundColor: 'var(--bg-secondary)',
+        borderRight: '1px solid var(--border-bright)',
         transition: 'width 0.3s ease',
         display: 'flex',
         flexDirection: 'column',
         position: 'relative',
         zIndex: 10,
-        boxShadow: '2px 0 8px rgba(0,0,0,0.05)',
+        boxShadow: '2px 0 12px rgba(0,0,0,0.5)',
         flexShrink: 0,
       }}
     >
@@ -103,12 +103,12 @@ export default function Sidebar({
           width: '24px',
           height: '24px',
           borderRadius: '4px',
-          color: '#4b5563',
+          color: 'var(--text-secondary)',
           transition: 'background-color 0.2s',
           zIndex: 1,
         }}
         aria-label={isCollapsed ? 'Expand sidebar' : 'Collapse sidebar'}
-        onMouseOver={(e) => (e.currentTarget.style.backgroundColor = '#f3f4f6')}
+        onMouseOver={(e) => (e.currentTarget.style.backgroundColor = 'var(--bg-hover)')}
         onMouseOut={(e) => (e.currentTarget.style.backgroundColor = 'transparent')}
       >
         <svg
@@ -142,15 +142,16 @@ export default function Sidebar({
           height: '100%',
           padding: '16px',
           pointerEvents: isCollapsed ? 'none' : 'auto',
+          animation: 'fadeIn 0.4s ease',
         }}
       >
         {/* Header */}
         <div style={{ marginBottom: '20px', paddingRight: '24px' }}>
-          <h1 style={{ fontSize: '1.125rem', fontWeight: 700, color: '#111827', margin: 0 }}>
-            MangroveWatch
+          <h1 style={{ fontSize: '1.4rem', fontWeight: 800, color: 'var(--text-primary)', margin: 0, letterSpacing: '0.05em' }}>
+            MANGROVE<span style={{ color: 'var(--accent-primary)' }}>WATCH</span>
           </h1>
-          <p style={{ fontSize: '0.75rem', color: '#6b7280', margin: '4px 0 0 0', lineHeight: 1.4 }}>
-            Sentinel-2 change detection · Indonesia
+          <p style={{ fontSize: '0.65rem', color: 'var(--text-muted)', margin: '4px 0 0 0', lineHeight: 1.4, fontFamily: "'JetBrains Mono', monospace" }}>
+            SENTINEL-2 CHANGE DETECTION · INDONESIA
           </p>
         </div>
 
@@ -160,11 +161,11 @@ export default function Sidebar({
           aria-label="Mock data disclaimer"
           style={{
             padding: '8px 10px',
-            backgroundColor: '#fffbeb',
-            border: '1px solid #fcd34d',
+            backgroundColor: 'rgba(255, 165, 2, 0.1)',
+            border: '1px solid rgba(255, 165, 2, 0.3)',
             borderRadius: '6px',
             fontSize: '0.75rem',
-            color: '#92400e',
+            color: 'var(--accent-carbon)',
             marginBottom: '20px',
             lineHeight: 1.5,
           }}
@@ -194,25 +195,37 @@ export default function Sidebar({
                 style={{
                   width: '100%',
                   padding: '10px',
-                  backgroundColor: isLoading ? '#d1fae5' : canAnalyze ? '#16a34a' : '#d1d5db',
-                  color: isLoading ? '#065f46' : canAnalyze ? '#ffffff' : '#9ca3af',
+                  background: isLoading ? 'var(--bg-hover)' : canAnalyze ? 'linear-gradient(135deg, #00d084, #00b86c)' : 'var(--bg-hover)',
+                  color: isLoading ? 'var(--accent-primary)' : canAnalyze ? '#0a0f0e' : 'var(--text-muted)',
                   border: 'none',
                   borderRadius: '6px',
                   cursor: canAnalyze ? 'pointer' : 'not-allowed',
                   fontSize: '0.875rem',
-                  fontWeight: 600,
+                  fontWeight: 700,
                   display: 'flex',
                   alignItems: 'center',
                   justifyContent: 'center',
                   gap: '8px',
-                  transition: 'background-color 0.15s',
+                  transition: 'all 0.15s ease',
+                  transform: canAnalyze && !isLoading ? 'scale(1)' : 'none',
+                  boxShadow: canAnalyze && !isLoading ? '0 4px 12px rgba(0, 208, 132, 0.2)' : 'none',
+                }}
+                onMouseOver={(e) => {
+                  if (canAnalyze && !isLoading) {
+                    e.currentTarget.style.transform = 'scale(1.01)';
+                  }
+                }}
+                onMouseOut={(e) => {
+                  if (canAnalyze && !isLoading) {
+                    e.currentTarget.style.transform = 'scale(1)';
+                  }
                 }}
                 aria-disabled={!canAnalyze}
                 title={canAnalyze ? 'Run change detection' : 'Select AOI and date range first'}
               >
                 {isLoading ? (
                   <>
-                    <Spinner /> Analysing…
+                    <Spinner color="var(--accent-primary)" /> Analysing…
                   </>
                 ) : (
                   <>
@@ -231,11 +244,11 @@ export default function Sidebar({
                   role="alert"
                   style={{
                     padding: '8px 10px',
-                    backgroundColor: '#fef2f2',
-                    border: '1px solid #fecaca',
+                    backgroundColor: 'rgba(255, 71, 87, 0.1)',
+                    border: '1px solid rgba(255, 71, 87, 0.3)',
                     borderRadius: '6px',
                     fontSize: '0.75rem',
-                    color: '#b91c1c',
+                    color: 'var(--accent-loss)',
                     lineHeight: 1.5,
                   }}
                 >
@@ -269,10 +282,10 @@ export default function Sidebar({
               <div
                 style={{
                   padding: '16px',
-                  backgroundColor: '#f9fafb',
+                  backgroundColor: 'var(--bg-card)',
                   borderRadius: '8px',
-                  border: '1px dashed #d1d5db',
-                  color: '#9ca3af',
+                  border: '1px dashed var(--border)',
+                  color: 'var(--text-muted)',
                   fontSize: '0.8125rem',
                   textAlign: 'center',
                   lineHeight: 1.5,
@@ -286,10 +299,10 @@ export default function Sidebar({
               <div
                 style={{
                   padding: '16px',
-                  backgroundColor: '#f0fdf4',
+                  backgroundColor: 'rgba(0, 208, 132, 0.05)',
                   borderRadius: '8px',
-                  border: '1px solid #bbf7d0',
-                  color: '#15803d',
+                  border: '1px solid rgba(0, 208, 132, 0.2)',
+                  color: 'var(--accent-primary)',
                   fontSize: '0.8125rem',
                   textAlign: 'center',
                   lineHeight: 1.6,
@@ -299,7 +312,7 @@ export default function Sidebar({
                   gap: '8px',
                 }}
               >
-                <Spinner color="#15803d" size={20} />
+                <Spinner color="var(--accent-primary)" size={20} />
                 <span>Running GEE analysis…<br />This may take 1–3 minutes.</span>
               </div>
             )}
@@ -314,14 +327,14 @@ export default function Sidebar({
                     gap: '8px',
                   }}
                 >
-                  <StatCard label="Loss" value={`${totalLossHa.toFixed(1)} ha`} color="#ef4444" />
-                  <StatCard label="Gain" value={`${totalGainHa.toFixed(1)} ha`} color="#22c55e" />
-                  <StatCard label="Net" value={`${(totalGainHa - totalLossHa).toFixed(1)} ha`} color="#6b7280" span />
+                  <StatCard label="Loss" value={`${totalLossHa.toFixed(1)} ha`} color="var(--accent-loss)" />
+                  <StatCard label="Gain" value={`${totalGainHa.toFixed(1)} ha`} color="var(--accent-gain)" />
+                  <StatCard label="Net" value={`${(totalGainHa - totalLossHa).toFixed(1)} ha`} color="var(--text-secondary)" span />
                   {totalTco2 > 0 && (
                     <StatCard
                       label="CO₂ loss"
                       value={totalTco2 >= 1000 ? `${(totalTco2 / 1000).toFixed(1)}k tCO₂` : `${totalTco2.toFixed(0)} tCO₂`}
-                      color="#b45309"
+                      color="var(--accent-carbon)"
                       span
                     />
                   )}
@@ -330,7 +343,7 @@ export default function Sidebar({
                 {/* Attribution summary */}
                 {analysisState.attribution && analysisState.attribution.carbon_summary.length > 0 && (
                   <div>
-                    <div style={{ fontSize: '0.7rem', fontWeight: 600, color: '#9ca3af', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '6px' }}>
+                    <div style={{ fontSize: '0.7rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '6px' }}>
                       Top Attributions
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
@@ -342,14 +355,15 @@ export default function Sidebar({
                             justifyContent: 'space-between',
                             fontSize: '0.75rem',
                             padding: '4px 8px',
-                            backgroundColor: '#f9fafb',
+                            backgroundColor: 'var(--bg-card)',
                             borderRadius: '5px',
+                            border: '1px solid var(--border)',
                           }}
                         >
-                          <span style={{ color: '#374151', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '150px', whiteSpace: 'nowrap' }}>
+                          <span style={{ color: 'var(--text-primary)', overflow: 'hidden', textOverflow: 'ellipsis', maxWidth: '150px', whiteSpace: 'nowrap' }}>
                             {entry.company_name}
                           </span>
-                          <span style={{ color: '#b45309', fontWeight: 600 }}>
+                          <span style={{ color: 'var(--accent-carbon)', fontWeight: 600, fontFamily: "'JetBrains Mono', monospace" }}>
                             {entry.total_loss_ha.toFixed(1)} ha
                           </span>
                         </div>
@@ -361,7 +375,7 @@ export default function Sidebar({
                 {/* Time slider */}
                 {analysisState.timeseries.length > 0 && (
                   <div>
-                    <div style={{ fontSize: '0.7rem', fontWeight: 600, color: '#9ca3af', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '6px' }}>
+                    <div style={{ fontSize: '0.7rem', fontWeight: 600, color: 'var(--text-muted)', textTransform: 'uppercase', letterSpacing: '0.05em', marginBottom: '6px' }}>
                       Time Series
                     </div>
                     <TimeSlider
@@ -374,7 +388,7 @@ export default function Sidebar({
 
                 {/* Patches count */}
                 {features.length > 0 && (
-                  <div style={{ fontSize: '0.7rem', color: '#9ca3af', textAlign: 'center' }}>
+                  <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', textAlign: 'center' }}>
                     {features.length} change patches detected · Click map features for details
                   </div>
                 )}
@@ -396,13 +410,16 @@ function SectionHeader({ children }: { children: React.ReactNode }) {
   return (
     <h2
       style={{
-        fontSize: '0.75rem',
+        fontSize: '0.62rem',
         fontWeight: 600,
-        color: '#6b7280',
+        color: 'var(--text-muted)',
         textTransform: 'uppercase',
         letterSpacing: '0.05em',
         marginBottom: '10px',
         margin: '0 0 10px 0',
+        fontFamily: "'JetBrains Mono', monospace",
+        borderLeft: '2px solid var(--accent-primary)',
+        paddingLeft: '6px',
       }}
     >
       {children}
@@ -413,7 +430,7 @@ function SectionHeader({ children }: { children: React.ReactNode }) {
 function FieldGroup({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <p style={{ fontSize: '0.8125rem', fontWeight: 500, color: '#374151', margin: '0 0 6px 0' }}>
+      <p style={{ fontSize: '0.8125rem', fontWeight: 500, color: 'var(--text-secondary)', margin: '0 0 6px 0' }}>
         {label}
       </p>
       {children}
@@ -441,41 +458,30 @@ function LayerToggle({
         cursor: 'pointer',
         padding: '6px 8px',
         borderRadius: '6px',
-        backgroundColor: checked ? '#f9fafb' : 'transparent',
-        border: `1px solid ${checked ? '#e5e7eb' : 'transparent'}`,
+        backgroundColor: checked ? 'var(--bg-card)' : 'transparent',
+        border: `1px solid ${checked ? 'var(--border)' : 'transparent'}`,
         transition: 'background-color 0.15s',
       }}
     >
-      <input
-        type="checkbox"
-        checked={checked}
-        onChange={onChange}
-        style={{ display: 'none' }}
-        aria-label={`Toggle ${label} layer`}
-      />
-      <span
-        style={{
-          width: '12px',
-          height: '12px',
-          borderRadius: '2px',
-          backgroundColor: color,
-          opacity: checked ? 1 : 0.3,
-          flexShrink: 0,
-        }}
-      />
+      <div className="custom-toggle">
+        <input
+          type="checkbox"
+          checked={checked}
+          onChange={onChange}
+          aria-label={`Toggle ${label} layer`}
+        />
+        <span className="custom-toggle-slider"></span>
+      </div>
       <span
         style={{
           fontSize: '0.8125rem',
-          color: checked ? '#111827' : '#9ca3af',
+          color: checked ? 'var(--text-primary)' : 'var(--text-muted)',
           userSelect: 'none',
           whiteSpace: 'normal',
           lineHeight: 1.4,
         }}
       >
         {label}
-      </span>
-      <span style={{ marginLeft: 'auto', flexShrink: 0, fontSize: '0.75rem', color: checked ? '#6b7280' : '#d1d5db' }}>
-        {checked ? '●' : '○'}
       </span>
     </label>
   );
@@ -497,18 +503,19 @@ function StatCard({
       style={{
         gridColumn: span ? 'span 2' : undefined,
         padding: '8px 10px',
-        backgroundColor: '#f9fafb',
+        backgroundColor: 'var(--bg-card)',
         borderRadius: '6px',
         border: `1px solid ${color}30`,
+        animation: 'fadeIn 0.4s ease',
       }}
     >
-      <div style={{ fontSize: '0.68rem', color: '#9ca3af', marginBottom: '2px' }}>{label}</div>
-      <div style={{ fontSize: '0.9rem', fontWeight: 700, color }}>{value}</div>
+      <div style={{ fontSize: '0.68rem', color: 'var(--text-secondary)', marginBottom: '2px' }}>{label}</div>
+      <div style={{ fontSize: '1.1rem', fontWeight: 700, color, fontFamily: "'JetBrains Mono', monospace" }}>{value}</div>
     </div>
   );
 }
 
-function Spinner({ color = '#16a34a', size = 14 }: { color?: string; size?: number }) {
+function Spinner({ color = 'var(--accent-primary)', size = 14 }: { color?: string; size?: number }) {
   return (
     <svg
       width={size}

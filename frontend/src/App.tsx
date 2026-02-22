@@ -68,17 +68,32 @@ function App() {
         aria-label="Mock data disclaimer"
         style={{
           flexShrink: 0,
-          backgroundColor: '#7c2d12',
-          color: '#fed7aa',
-          padding: '5px 16px',
+          backgroundColor: '#1a1205',
+          color: 'var(--accent-carbon)',
+          borderBottom: '1px solid #3d2a00',
+          padding: '6px 16px',
           fontSize: '0.72rem',
           fontWeight: 600,
           textAlign: 'center',
           letterSpacing: '0.02em',
           zIndex: 100,
+          fontFamily: "'JetBrains Mono', monospace",
+          display: 'flex',
+          alignItems: 'center',
+          justifyContent: 'center',
+          gap: '8px',
         }}
       >
-        ⚠ MOCK DATA — This demo uses fictional concession boundaries and simulated satellite analysis. Not for real-world use.
+        <span style={{
+          width: '6px',
+          height: '6px',
+          backgroundColor: 'var(--accent-carbon)',
+          borderRadius: '50%',
+          display: 'inline-block',
+          animation: 'pulse 2s infinite'
+        }}></span>
+        <style>{`@keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.4; } 100% { opacity: 1; } }`}</style>
+        MOCK DATA — This demo uses fictional concession boundaries and simulated satellite analysis. Not for real-world use.
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'row', flex: 1, overflow: 'hidden' }}>

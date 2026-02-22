@@ -69,21 +69,22 @@ export default function DateRangePicker({ value, onChange }: DateRangePickerProp
     display: 'block',
     fontSize: '0.75rem',
     fontWeight: 500,
-    color: '#6b7280',
+    color: 'var(--text-secondary)',
     marginBottom: '4px',
   };
 
   const inputStyle: React.CSSProperties = {
     width: '100%',
     padding: '7px 10px',
-    border: '1px solid #d1d5db',
+    border: '1px solid var(--border-bright)',
     borderRadius: '6px',
     fontSize: '0.8125rem',
-    color: '#111827',
-    backgroundColor: '#ffffff',
+    color: 'var(--text-primary)',
+    backgroundColor: 'var(--bg-card)',
     boxSizing: 'border-box',
     outline: 'none',
     cursor: 'pointer',
+    colorScheme: 'dark',
   };
 
   return (
@@ -129,11 +130,11 @@ export default function DateRangePicker({ value, onChange }: DateRangePickerProp
           role="alert"
           style={{
             padding: '8px 10px',
-            backgroundColor: '#fef2f2',
-            border: '1px solid #fecaca',
+            backgroundColor: 'rgba(255,71,87,0.08)',
+            border: '1px solid rgba(255,71,87,0.3)',
             borderRadius: '6px',
             fontSize: '0.75rem',
-            color: '#b91c1c',
+            color: 'var(--accent-loss)',
             lineHeight: 1.5,
           }}
         >
@@ -145,8 +146,9 @@ export default function DateRangePicker({ value, onChange }: DateRangePickerProp
         <div
           style={{
             fontSize: '0.75rem',
-            color: '#6b7280',
+            color: 'var(--text-muted)',
             textAlign: 'center',
+            fontFamily: "'JetBrains Mono', monospace",
           }}
         >
           {monthsBetween(start, end)} months · ~{Math.ceil(monthsBetween(start, end) / 3)} quarters

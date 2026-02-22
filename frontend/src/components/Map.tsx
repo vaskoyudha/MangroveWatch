@@ -17,7 +17,7 @@ const Map = forwardRef<MapRef, MapProps>(({ onReady }, ref) => {
     if (!mapContainerRef.current) return;
     const map = new maplibregl.Map({
       container: mapContainerRef.current,
-      style: 'https://basemaps.cartocdn.com/gl/positron-gl-style/style.json',
+      style: 'https://basemaps.cartocdn.com/gl/dark-matter-gl-style/style.json',
       center: [118, -2],
       zoom: 5,
     });

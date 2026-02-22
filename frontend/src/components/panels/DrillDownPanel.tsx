@@ -19,7 +19,7 @@ export default function DrillDownPanel({ feature, onClose }: DrillDownPanelProps
   const isLoss = props.change_type === 'loss';
   const isGain = props.change_type === 'gain';
 
-  const changeColor = isLoss ? '#ef4444' : isGain ? '#22c55e' : '#6b7280';
+  const changeColor = isLoss ? '#ff4757' : isGain ? '#00d084' : '#3d6b56';
   const changeLabel = isLoss ? 'Mangrove Loss' : isGain ? 'Mangrove Gain' : 'Stable / Other';
   const changeIcon = isLoss ? '🔴' : isGain ? '🟢' : '⚪';
 
@@ -32,9 +32,11 @@ export default function DrillDownPanel({ feature, onClose }: DrillDownPanelProps
         top: '16px',
         right: '16px',
         width: '260px',
-        backgroundColor: '#ffffff',
+        backgroundColor: 'rgba(10, 15, 14, 0.95)',
         borderRadius: '10px',
-        boxShadow: '0 4px 20px rgba(0,0,0,0.18)',
+        boxShadow: '0 8px 32px rgba(0,0,0,0.6), 0 0 0 1px rgba(0,208,132,0.1)',
+        backdropFilter: 'blur(12px)',
+        WebkitBackdropFilter: 'blur(12px)',
         border: `2px solid ${changeColor}`,
         zIndex: 20,
         overflow: 'hidden',
@@ -47,7 +49,7 @@ export default function DrillDownPanel({ feature, onClose }: DrillDownPanelProps
           alignItems: 'center',
           justifyContent: 'space-between',
           padding: '10px 12px',
-          backgroundColor: `${changeColor}14`,
+          backgroundColor: `${changeColor}20`,
           borderBottom: `1px solid ${changeColor}30`,
         }}
       >
@@ -65,7 +67,7 @@ export default function DrillDownPanel({ feature, onClose }: DrillDownPanelProps
             border: 'none',
             cursor: 'pointer',
             fontSize: '1rem',
-            color: '#9ca3af',
+            color: 'var(--text-muted)',
             lineHeight: 1,
             padding: '2px',
           }}
@@ -84,7 +86,7 @@ export default function DrillDownPanel({ feature, onClose }: DrillDownPanelProps
             <Row
               label="CMRI Δ"
               value={props.cmri_delta.toFixed(3)}
-              valueColor={props.cmri_delta < 0 ? '#ef4444' : '#22c55e'}
+              valueColor={props.cmri_delta < 0 ? '#ff4757' : '#00d084'}
             />
           )}
         </Section>
@@ -95,7 +97,7 @@ export default function DrillDownPanel({ feature, onClose }: DrillDownPanelProps
             <Row
               label="Company"
               value={props.company_name}
-              valueColor={props.company_name === 'Unattributed' ? '#9ca3af' : '#1d4ed8'}
+              valueColor={props.company_name === 'Unattributed' ? 'var(--text-muted)' : 'var(--accent-primary)'}
               bold
             />
             {props.concession_type && (
@@ -113,13 +115,13 @@ export default function DrillDownPanel({ feature, onClose }: DrillDownPanelProps
             <Row
               label="CO₂ equivalent"
               value={`${formatNumber(props.tco2_loss)} tCO₂`}
-              valueColor="#b45309"
+              valueColor="var(--accent-carbon)"
               bold
             />
             <div
               style={{
                 fontSize: '0.7rem',
-                color: '#9ca3af',
+                color: 'var(--text-muted)',
                 marginTop: '2px',
                 lineHeight: 1.4,
               }}
@@ -133,11 +135,11 @@ export default function DrillDownPanel({ feature, onClose }: DrillDownPanelProps
         <div
           style={{
             padding: '6px 8px',
-            backgroundColor: '#fffbeb',
-            border: '1px solid #fcd34d',
+            backgroundColor: 'rgba(255, 165, 2, 0.08)',
+            border: '1px solid rgba(255, 165, 2, 0.25)',
             borderRadius: '5px',
             fontSize: '0.68rem',
-            color: '#92400e',
+            color: 'var(--accent-carbon)',
             lineHeight: 1.4,
           }}
         >
@@ -157,7 +159,7 @@ function Section({ label, children }: { label: string; children: React.ReactNode
         style={{
           fontSize: '0.68rem',
           fontWeight: 600,
-          color: '#9ca3af',
+          color: 'var(--text-muted)',
           textTransform: 'uppercase',
           letterSpacing: '0.05em',
           marginBottom: '4px',
@@ -167,7 +169,7 @@ function Section({ label, children }: { label: string; children: React.ReactNode
       </div>
       <div
         style={{
-          backgroundColor: '#f9fafb',
+          backgroundColor: 'var(--bg-card)',
           borderRadius: '6px',
           padding: '6px 8px',
           display: 'flex',
@@ -194,10 +196,10 @@ function Row({
 }) {
   return (
     <div style={{ display: 'flex', justifyContent: 'space-between', fontSize: '0.78rem' }}>
-      <span style={{ color: '#6b7280' }}>{label}</span>
+      <span style={{ color: 'var(--text-secondary)' }}>{label}</span>
       <span
         style={{
-          color: valueColor ?? '#111827',
+          color: valueColor ?? 'var(--text-primary)',
           fontWeight: bold ? 600 : 400,
           maxWidth: '150px',
           textAlign: 'right',

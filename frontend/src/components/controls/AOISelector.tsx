@@ -49,7 +49,7 @@ export default function AOISelector({ map, onBBoxChange, currentBBox }: AOISelec
         id: LAYER_ID,
         type: 'fill',
         source: SOURCE_ID,
-        paint: { 'fill-color': '#3b82f6', 'fill-opacity': 0.1 },
+        paint: { 'fill-color': '#00d084', 'fill-opacity': 0.12 },
       });
     }
 
@@ -58,7 +58,7 @@ export default function AOISelector({ map, onBBoxChange, currentBBox }: AOISelec
         id: OUTLINE_ID,
         type: 'line',
         source: SOURCE_ID,
-        paint: { 'line-color': '#3b82f6', 'line-width': 2, 'line-dasharray': [3, 2] },
+        paint: { 'line-color': '#00d084', 'line-width': 2, 'line-dasharray': [3, 2] },
       });
     }
 
@@ -122,9 +122,9 @@ export default function AOISelector({ map, onBBoxChange, currentBBox }: AOISelec
     const y = Math.min(y1, y2);
     const w = Math.abs(x2 - x1);
     const h = Math.abs(y2 - y1);
-    ctx.fillStyle = 'rgba(59,130,246,0.1)';
+    ctx.fillStyle = 'rgba(0,208,132,0.12)';
     ctx.fillRect(x, y, w, h);
-    ctx.strokeStyle = '#3b82f6';
+    ctx.strokeStyle = '#00d084';
     ctx.lineWidth = 2;
     ctx.setLineDash([5, 3]);
     ctx.strokeRect(x, y, w, h);
@@ -225,9 +225,9 @@ export default function AOISelector({ map, onBBoxChange, currentBBox }: AOISelec
           style={{
             flex: 1,
             padding: '8px 12px',
-            backgroundColor: isActive ? '#2563eb' : '#f3f4f6',
-            color: isActive ? '#ffffff' : '#374151',
-            border: `1px solid ${isActive ? '#1d4ed8' : '#d1d5db'}`,
+            backgroundColor: isActive ? 'var(--bg-hover)' : 'var(--bg-card)',
+            color: isActive ? 'var(--accent-primary)' : 'var(--text-secondary)',
+            border: `1px solid ${isActive ? 'var(--accent-primary)' : 'var(--border-bright)'}`,
             borderRadius: '6px',
             cursor: 'pointer',
             fontSize: '0.8125rem',
@@ -235,7 +235,8 @@ export default function AOISelector({ map, onBBoxChange, currentBBox }: AOISelec
             display: 'flex',
             alignItems: 'center',
             gap: '6px',
-            transition: 'background-color 0.15s, color 0.15s',
+            transition: 'background-color 0.15s, color 0.15s, box-shadow 0.15s',
+            boxShadow: isActive ? '0 0 8px rgba(0,208,132,0.2)' : 'none',
           }}
           aria-pressed={isActive}
           title={isActive ? 'Click and drag on map to draw AOI' : 'Activate AOI drawing'}
@@ -252,9 +253,9 @@ export default function AOISelector({ map, onBBoxChange, currentBBox }: AOISelec
             onClick={handleClear}
             style={{
               padding: '8px 10px',
-              backgroundColor: '#f3f4f6',
-              color: '#6b7280',
-              border: '1px solid #d1d5db',
+              backgroundColor: 'var(--bg-card)',
+              color: 'var(--text-muted)',
+              border: '1px solid var(--border)',
               borderRadius: '6px',
               cursor: 'pointer',
               fontSize: '0.8125rem',
@@ -272,12 +273,12 @@ export default function AOISelector({ map, onBBoxChange, currentBBox }: AOISelec
         <div
           style={{
             padding: '8px 10px',
-            backgroundColor: '#eff6ff',
-            border: '1px solid #bfdbfe',
+            backgroundColor: 'var(--bg-card)',
+            border: '1px solid var(--border-bright)',
             borderRadius: '6px',
             fontSize: '0.75rem',
-            color: '#1e40af',
-            fontFamily: 'monospace',
+            color: 'var(--accent-secondary)',
+            fontFamily: "'JetBrains Mono', monospace",
             lineHeight: 1.6,
           }}
         >

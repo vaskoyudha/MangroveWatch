@@ -77,8 +77,8 @@ export default function TimeSlider({ timeseries, selectedQuarter, onQuarterChang
   return (
     <div
       style={{
-        backgroundColor: '#ffffff',
-        border: '1px solid #e5e7eb',
+        backgroundColor: 'var(--bg-card)',
+        border: '1px solid var(--border-bright)',
         borderRadius: '8px',
         padding: '12px',
         display: 'flex',
@@ -89,21 +89,21 @@ export default function TimeSlider({ timeseries, selectedQuarter, onQuarterChang
       {/* Quarter label + summary */}
       <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
         <div>
-          <div style={{ fontSize: '1rem', fontWeight: 700, color: '#111827', letterSpacing: '-0.01em' }}>
+          <div style={{ fontSize: '1rem', fontWeight: 700, color: 'var(--text-primary)', letterSpacing: '-0.01em', fontFamily: "'JetBrains Mono', monospace" }}>
             {currentPoint.quarter.replace(/-Q/, ' Q')}
           </div>
-          <div style={{ fontSize: '0.7rem', color: '#6b7280', marginTop: '2px' }}>
+          <div style={{ fontSize: '0.7rem', color: 'var(--text-muted)', marginTop: '2px' }}>
             Cumulative · {quarters.length} quarters
           </div>
         </div>
         <div style={{ display: 'flex', gap: '12px', fontSize: '0.75rem', textAlign: 'right' }}>
           <div>
-            <div style={{ color: '#ef4444', fontWeight: 600 }}>−{cumulativeLoss.toFixed(1)} ha</div>
-            <div style={{ color: '#6b7280' }}>loss</div>
+            <div style={{ color: 'var(--accent-loss)', fontWeight: 600 }}>−{cumulativeLoss.toFixed(1)} ha</div>
+            <div style={{ color: 'var(--text-muted)' }}>loss</div>
           </div>
           <div>
-            <div style={{ color: '#22c55e', fontWeight: 600 }}>+{cumulativeGain.toFixed(1)} ha</div>
-            <div style={{ color: '#6b7280' }}>gain</div>
+            <div style={{ color: 'var(--accent-primary)', fontWeight: 600 }}>+{cumulativeGain.toFixed(1)} ha</div>
+            <div style={{ color: 'var(--text-muted)' }}>gain</div>
           </div>
         </div>
       </div>
@@ -114,14 +114,14 @@ export default function TimeSlider({ timeseries, selectedQuarter, onQuarterChang
           <AreaChart data={chartData} margin={{ top: 4, right: 4, left: -30, bottom: 0 }}>
             <XAxis
               dataKey="quarter"
-              tick={{ fontSize: 9, fill: '#9ca3af' }}
+              tick={{ fontSize: 9, fill: '#3d6b56' }}
               tickLine={false}
               axisLine={false}
               interval="preserveStartEnd"
             />
-            <YAxis tick={{ fontSize: 9, fill: '#9ca3af' }} tickLine={false} axisLine={false} />
+            <YAxis tick={{ fontSize: 9, fill: '#3d6b56' }} tickLine={false} axisLine={false} />
             <Tooltip
-              contentStyle={{ fontSize: '0.75rem', borderRadius: '6px', border: '1px solid #e5e7eb' }}
+              contentStyle={{ fontSize: '0.75rem', borderRadius: '6px', border: '1px solid #2d6048', backgroundColor: '#162620', color: '#e8f5f0' }}
               formatter={(value: number, name: string) => [
                 `${value.toFixed(1)} ha`,
                 name === 'loss' ? 'Loss' : 'Gain',
@@ -130,8 +130,8 @@ export default function TimeSlider({ timeseries, selectedQuarter, onQuarterChang
             <Area
               type="monotone"
               dataKey="loss"
-              stroke="#ef4444"
-              fill="#fecaca"
+              stroke="#ff4757"
+              fill="rgba(255,71,87,0.12)"
               strokeWidth={1.5}
               dot={false}
               isAnimationActive={false}
@@ -139,8 +139,8 @@ export default function TimeSlider({ timeseries, selectedQuarter, onQuarterChang
             <Area
               type="monotone"
               dataKey="gain"
-              stroke="#22c55e"
-              fill="#bbf7d0"
+              stroke="#00d084"
+              fill="rgba(0,208,132,0.12)"
               strokeWidth={1.5}
               dot={false}
               isAnimationActive={false}
@@ -159,7 +159,7 @@ export default function TimeSlider({ timeseries, selectedQuarter, onQuarterChang
           setIsPlaying(false);
           goToIndex(Number(e.target.value));
         }}
-        style={{ width: '100%', accentColor: '#16a34a', cursor: 'pointer' }}
+        style={{ width: '100%', accentColor: '#00d084', cursor: 'pointer' }}
         aria-label="Select quarter"
       />
 
@@ -181,9 +181,9 @@ export default function TimeSlider({ timeseries, selectedQuarter, onQuarterChang
           style={{
             flex: 1,
             padding: '6px',
-            backgroundColor: isPlaying ? '#fef2f2' : '#f0fdf4',
-            color: isPlaying ? '#b91c1c' : '#15803d',
-            border: `1px solid ${isPlaying ? '#fecaca' : '#bbf7d0'}`,
+            backgroundColor: isPlaying ? 'rgba(255,71,87,0.1)' : 'rgba(0,208,132,0.08)',
+            color: isPlaying ? 'var(--accent-loss)' : 'var(--accent-primary)',
+            border: `1px solid ${isPlaying ? 'rgba(255,71,87,0.3)' : 'rgba(0,208,132,0.25)'}`,
             borderRadius: '6px',
             cursor: 'pointer',
             fontSize: '0.8rem',
@@ -228,9 +228,9 @@ function IconButton({
       title={title}
       style={{
         padding: '6px 10px',
-        backgroundColor: disabled ? '#f9fafb' : '#f3f4f6',
-        color: disabled ? '#d1d5db' : '#374151',
-        border: '1px solid #e5e7eb',
+        backgroundColor: disabled ? 'var(--bg-primary)' : 'var(--bg-card)',
+        color: disabled ? 'var(--text-muted)' : 'var(--text-secondary)',
+        border: '1px solid var(--border)',
         borderRadius: '6px',
         cursor: disabled ? 'not-allowed' : 'pointer',
         fontSize: '0.75rem',

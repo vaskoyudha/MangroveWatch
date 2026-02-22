@@ -87,24 +87,25 @@ export default function ReportPanel({ bbox, dateRange }: ReportPanelProps) {
   return (
     <div
       style={{
-        border: '1px solid #e5e7eb',
+        border: '1px solid var(--border-bright)',
         borderRadius: '8px',
         overflow: 'hidden',
+        backgroundColor: 'var(--bg-card)',
       }}
     >
       {/* Header */}
       <div
         style={{
           padding: '10px 12px',
-          backgroundColor: '#f0fdf4',
-          borderBottom: '1px solid #d1fae5',
+          backgroundColor: 'var(--bg-secondary)',
+          borderBottom: '1px solid var(--border)',
           display: 'flex',
           alignItems: 'center',
           gap: '8px',
         }}
       >
         <span style={{ fontSize: '1rem' }}>📄</span>
-        <span style={{ fontWeight: 600, fontSize: '0.875rem', color: '#15803d' }}>
+        <span style={{ fontWeight: 600, fontSize: '0.875rem', color: 'var(--accent-primary)' }}>
           Generate Report
         </span>
       </div>
@@ -118,7 +119,7 @@ export default function ReportPanel({ bbox, dateRange }: ReportPanelProps) {
           gap: '8px',
         }}
       >
-        <p style={{ fontSize: '0.75rem', color: '#6b7280', margin: 0, lineHeight: 1.5 }}>
+        <p style={{ fontSize: '0.75rem', color: 'var(--text-muted)', margin: 0, lineHeight: 1.5 }}>
           Export a shareable HTML report or PDF with change statistics, attribution table,
           and carbon methodology.
         </p>
@@ -129,9 +130,9 @@ export default function ReportPanel({ bbox, dateRange }: ReportPanelProps) {
             onClick={handleGenerateHTML}
             loading={status === 'loading-html'}
             disabled={isLoading || !bbox || !dateRange}
-            color="#1d4ed8"
-            bgColor="#eff6ff"
-            borderColor="#bfdbfe"
+            color="#e8f5f0"
+            bgColor="rgba(0,208,132,0.1)"
+            borderColor="rgba(0,208,132,0.3)"
             loadingText="Generating…"
           >
             🌐 HTML Report
@@ -141,9 +142,9 @@ export default function ReportPanel({ bbox, dateRange }: ReportPanelProps) {
             onClick={handleGeneratePDF}
             loading={status === 'loading-pdf'}
             disabled={isLoading || !bbox || !dateRange}
-            color="#7c3aed"
-            bgColor="#f5f3ff"
-            borderColor="#ddd6fe"
+            color="#e8f5f0"
+            bgColor="rgba(255,165,2,0.1)"
+            borderColor="rgba(255,165,2,0.3)"
             loadingText="Generating…"
           >
             📥 PDF Download
@@ -154,8 +155,8 @@ export default function ReportPanel({ bbox, dateRange }: ReportPanelProps) {
         {status === 'html-ready' && shareUrl && (
           <div
             style={{
-              backgroundColor: '#f0fdf4',
-              border: '1px solid #bbf7d0',
+              backgroundColor: 'rgba(0,208,132,0.06)',
+              border: '1px solid rgba(0,208,132,0.25)',
               borderRadius: '6px',
               padding: '8px 10px',
               display: 'flex',
@@ -163,7 +164,7 @@ export default function ReportPanel({ bbox, dateRange }: ReportPanelProps) {
               gap: '6px',
             }}
           >
-            <div style={{ fontSize: '0.7rem', color: '#15803d', fontWeight: 600 }}>
+            <div style={{ fontSize: '0.7rem', color: 'var(--accent-primary)', fontWeight: 600 }}>
               ✓ Report ready
             </div>
             <div style={{ display: 'flex', gap: '6px' }}>
@@ -172,8 +173,8 @@ export default function ReportPanel({ bbox, dateRange }: ReportPanelProps) {
                 style={{
                   flex: 1,
                   padding: '5px',
-                  backgroundColor: '#16a34a',
-                  color: '#fff',
+                  backgroundColor: 'var(--accent-primary)',
+                  color: 'var(--bg-primary)',
                   border: 'none',
                   borderRadius: '5px',
                   cursor: 'pointer',
@@ -188,9 +189,9 @@ export default function ReportPanel({ bbox, dateRange }: ReportPanelProps) {
                 style={{
                   flex: 1,
                   padding: '5px',
-                  backgroundColor: '#f9fafb',
-                  color: '#374151',
-                  border: '1px solid #e5e7eb',
+                  backgroundColor: 'var(--bg-secondary)',
+                  color: 'var(--text-secondary)',
+                  border: '1px solid var(--border)',
                   borderRadius: '5px',
                   cursor: 'pointer',
                   fontSize: '0.75rem',
@@ -199,7 +200,7 @@ export default function ReportPanel({ bbox, dateRange }: ReportPanelProps) {
                 Download .html
               </button>
             </div>
-            <div style={{ fontSize: '0.65rem', color: '#9ca3af' }}>
+            <div style={{ fontSize: '0.65rem', color: 'var(--text-muted)' }}>
               Note: Link is temporary (browser session only). Download to save permanently.
             </div>
           </div>
@@ -211,11 +212,11 @@ export default function ReportPanel({ bbox, dateRange }: ReportPanelProps) {
             role="alert"
             style={{
               padding: '8px 10px',
-              backgroundColor: '#fef2f2',
-              border: '1px solid #fecaca',
+              backgroundColor: 'rgba(255,71,87,0.08)',
+              border: '1px solid rgba(255,71,87,0.3)',
               borderRadius: '6px',
               fontSize: '0.73rem',
-              color: '#b91c1c',
+              color: 'var(--accent-loss)',
               lineHeight: 1.5,
             }}
           >
@@ -255,9 +256,9 @@ function ReportButton({
       style={{
         flex: 1,
         padding: '7px 8px',
-        backgroundColor: disabled ? '#f9fafb' : bgColor,
-        color: disabled ? '#9ca3af' : color,
-        border: `1px solid ${disabled ? '#e5e7eb' : borderColor}`,
+        backgroundColor: disabled ? 'var(--bg-primary)' : bgColor,
+        color: disabled ? 'var(--text-muted)' : color,
+        border: `1px solid ${disabled ? 'var(--border)' : borderColor}`,
         borderRadius: '6px',
         cursor: disabled ? 'not-allowed' : 'pointer',
         fontSize: '0.78rem',
