@@ -15,7 +15,7 @@ from app.config import settings
 
 # GMW 2020 baseline path relative to project root
 _GMW_PATH = os.path.join(
-    os.path.dirname(__file__), "..", "..", "..", "data", "baseline",
+    os.path.dirname(__file__), "..", "..", "data", "baseline",
     "gmw_2020_indonesia_extent.geojson"
 )
 

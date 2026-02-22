@@ -18,7 +18,7 @@ from shapely.ops import transform
 # Path to mock concession data (relative to this file: backend/app/analysis/ → up 3 → data/)
 _CONCESSIONS_PATH = os.path.normpath(
     os.path.join(
-        os.path.dirname(__file__), "..", "..", "..", "data", "concessions",
+        os.path.dirname(__file__), "..", "..", "data", "concessions",
         "mock_concessions.geojson"
     )
 )

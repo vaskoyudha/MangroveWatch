@@ -13,7 +13,7 @@ from fastapi.responses import JSONResponse
 router = APIRouter(prefix="/api/data", tags=["data"])
 
 _DATA_DIR = os.path.join(
-    os.path.dirname(__file__), "..", "..", "..", "data"
+    os.path.dirname(__file__), "..", "..", "data"
 )
 
 
